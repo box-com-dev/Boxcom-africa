@@ -6,6 +6,7 @@ excerpt: "Une marque tech ne réussit pas son entrée en Afrique du Nord grâce 
 image: "/assets/blog/tech-brands-north-africa/tech-brands-north-africa.png"
 imageAlt: "Carte connectée de l’Afrique du Nord au-dessus d’un échiquier, symbole de stratégie pour les marques tech"
 author: "Salwa Lhachimi"
+byline: "Par Salwa Lhachimi, Directrice associée chez Boxcom Africa"
 category: "Marchés africains"
 bodyIntro: "Une marque tech ne réussit pas son entrée en Afrique du Nord grâce à son produit. Elle la réussit grâce à la légitimité qu'elle a construite avant de vendre. Chaque pays de la région est un marché à part entière, avec sa langue, ses médias, ses codes et ses circuits d'influence. C'est par les relations presse que cette légitimité se gagne, à condition de les piloter depuis le terrain et non depuis un siège à l'étranger."
 featured: false

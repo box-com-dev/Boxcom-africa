@@ -516,7 +516,9 @@ function BlogArticle({ header, footer, post, language, posts }) {
             <h1>{post.title}</h1>
             <p className="blog-post-hero__excerpt">{post.excerpt}</p>
             <div className="blog-post-hero__meta">
-              <p>{copy.writtenBy} <strong>{post.author || 'BOXCOM Africa Team'}</strong></p>
+              <p>{post.byline
+                ? <em>{post.byline}</em>
+                : <>{copy.writtenBy} <strong>{post.author || 'BOXCOM Africa Team'}</strong></>}</p>
               <p>{copy.published} {post.date}</p>
             </div>
           </div>

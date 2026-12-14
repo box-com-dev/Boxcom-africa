@@ -6,6 +6,7 @@ excerpt: "A tech brand does not succeed in North Africa because of its product. 
 image: "/assets/blog/tech-brands-north-africa/tech-brands-north-africa.png"
 imageAlt: "Connected map of North Africa above a chessboard, representing strategy for technology brands"
 author: "Salwa Lhachimi"
+byline: "By Salwa Lhachimi, Partner at Boxcom Africa"
 category: "African Markets"
 bodyIntro: "A tech brand does not succeed in North Africa because of its product. It succeeds because of the legitimacy it has built before it starts selling. Each country in the region is a market in its own right, with its own language, media, codes and circles of influence. Public relations is how that legitimacy is earned, provided it is run from the ground and not from a headquarters abroad."
 featured: false
