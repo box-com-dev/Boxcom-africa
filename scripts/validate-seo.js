@@ -90,12 +90,23 @@ routes.forEach((route) => {
     const socialSlug = route === '/blog' || route === '/en/blog'
       ? featuredSlug
       : route.split('/').pop();
-    const expectedSocialImage = socialSlug
+    const dedicatedSocialImage = socialSlug
       ? `${siteUrl}/assets/social/blog/${socialSlug}-v3.jpg`
       : null;
-    const expectedImageFile = socialSlug
+    const dedicatedImageFile = socialSlug
       ? path.join(root, 'public', 'assets', 'social', 'blog', `${socialSlug}-v3.jpg`)
       : null;
+    const contentImage = route === '/blog' || route === '/en/blog'
+      ? html.match(/class="blog-featured__image"[^>]*>[\s\S]*?<img[^>]*src="([^"]+)"/i)?.[1]
+      : html.match(/class="blog-post-hero__media"[^>]*>[\s\S]*?<img[^>]*src="([^"]+)"/i)?.[1];
+    const usesDedicatedImage = dedicatedImageFile && fs.existsSync(dedicatedImageFile);
+    const expectedSocialImage = usesDedicatedImage
+      ? dedicatedSocialImage
+      : contentImage ? new URL(contentImage, siteUrl).href : null;
+    const expectedImageFile = usesDedicatedImage
+      ? dedicatedImageFile
+      : contentImage ? path.join(root, 'public', contentImage.replace(/^\//, '')) : null;
+    const expectedImageType = expectedSocialImage?.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
 
     if (!ogImage || !twitterImage) fail(`${route} has incomplete social image metadata`);
     if (ogImage.includes('favicon-b.png') || twitterImage.includes('favicon-b.png')) {
@@ -106,9 +117,11 @@ routes.forEach((route) => {
       fail(`${route} social metadata does not use its ${route.endsWith('/blog') ? 'featured' : 'article'} image`);
     }
     if (!expectedImageFile || !fs.existsSync(expectedImageFile)) fail(`${route} social image file is missing`);
-    if (!html.includes('<meta property="og:image:type" content="image/jpeg" />')) fail(`${route} social image has no JPEG type`);
-    if (!html.includes('<meta property="og:image:width" content="1200" />')
-      || !html.includes('<meta property="og:image:height" content="627" />')) {
+    if (!html.includes(`<meta property="og:image:type" content="${expectedImageType}" />`)) {
+      fail(`${route} social image has an incorrect type`);
+    }
+    if (usesDedicatedImage && (!html.includes('<meta property="og:image:width" content="1200" />')
+      || !html.includes('<meta property="og:image:height" content="627" />'))) {
       fail(`${route} social image has incorrect or missing dimensions`);
     }
   }

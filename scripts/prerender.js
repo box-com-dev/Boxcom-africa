@@ -4,8 +4,7 @@ const babel = require('@babel/core');
 
 const root = path.resolve(__dirname, '..');
 const buildDirectory = path.join(root, 'build');
-const routes = require(path.join(root, 'config', 'public-routes.json'));
-const routeSet = new Set(routes);
+const configuredRoutes = require(path.join(root, 'config', 'public-routes.json'));
 process.env.PUBLIC_URL = process.env.PUBLIC_URL || '';
 
 require.extensions['.css'] = () => {};
@@ -35,6 +34,9 @@ const React = require('react');
 const { renderToString } = require('react-dom/server');
 const App = require(path.join(root, 'src', 'App.js')).default;
 const blogPosts = require(path.join(root, 'src', 'content', 'generatedBlogPosts.js')).default;
+const blogRoutes = blogPosts.map((post) => `${post.language === 'fr' ? '' : '/en'}/blog/${post.slug}`);
+const routes = [...new Set([...configuredRoutes, ...blogRoutes])];
+const routeSet = new Set(routes);
 const templateCachePath = path.join(buildDirectory, '.prerender-template.html');
 const template = fs.readFileSync(
   fs.existsSync(templateCachePath) ? templateCachePath : path.join(buildDirectory, 'index.html'),
@@ -133,12 +135,14 @@ function pageSocialImageSize(filename) {
 // Other pages use their header photo, then the 1200x630 brand image.
 function socialImageFor(markup, post) {
   if (post?.image) {
+    const dedicatedPreview = `/assets/social/blog/${post.slug}-v3.jpg`;
+    const hasDedicatedPreview = fs.existsSync(path.join(root, 'public', dedicatedPreview));
+    const imagePath = hasDedicatedPreview ? dedicatedPreview : post.image;
     return {
-      url: `${siteUrl}/assets/social/blog/${post.slug}-v3.jpg`,
+      url: `${siteUrl}${imagePath}`,
       alt: post.imageAlt || post.title,
-      width: 1200,
-      height: 627,
-      type: 'image/jpeg',
+      ...(hasDedicatedPreview && { width: 1200, height: 627 }),
+      type: imagePath.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg',
     };
   }
   const header = [...markup.matchAll(/<img\b[^>]*>/gi)]
@@ -178,8 +182,7 @@ function routeMetadata(route, markup) {
     ? blogPosts.find((item) => item.slug === route.split('/').pop() && item.language === language)
     : null;
   const featuredBlogPost = route === '/blog' || route === '/en/blog'
-    ? blogPosts.find((item) => item.language === language && item.featured)
-      || blogPosts.find((item) => item.language === language)
+    ? blogPosts.find((item) => item.language === language)
     : null;
   const description = fitDescription(post?.excerpt || extractedDescription || fallbackDescription);
   const isHome = route === '/' || route === '/en';
