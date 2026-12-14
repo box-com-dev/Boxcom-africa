@@ -115,7 +115,8 @@
 }
 
 .blog-featured__image {
-  aspect-ratio: 1.55;
+  aspect-ratio: 16 / 9;
+  background: #071725;
 }
 
 .blog-featured__image img,
@@ -125,6 +126,10 @@
   height: 100%;
   object-fit: cover;
   transition: transform 300ms ease;
+}
+
+.blog-featured__image img {
+  object-fit: contain;
 }
 
 .blog-featured__image:hover img,
@@ -358,6 +363,48 @@
   margin-top: 0;
 }
 
+.blog-article__content .blog-faq {
+  margin-top: clamp(54px, 7vw, 88px);
+  padding: 0;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+}
+
+.blog-article__content .blog-faq .internal-faq__list {
+  margin-top: clamp(32px, 5vw, 54px);
+}
+
+.blog-article__content .blog-faq .internal-faq__item h3,
+.blog-article__content .blog-faq .internal-faq__button {
+  text-decoration: none;
+}
+
+.blog-faq__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 34px;
+}
+
+.blog-faq__footer p {
+  margin: 0;
+}
+
+.blog-faq__footer a {
+  display: inline-flex;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  align-items: center;
+  justify-content: center;
+  background: #ff086a;
+  box-shadow: 0 8px 18px rgba(255, 8, 106, 0.22);
+  color: #ffffff;
+  font-family: 'Garet', sans-serif;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .blog-markdown-section {
   margin-top: clamp(46px, 6vw, 76px);
 }
@@ -376,6 +423,21 @@
 
 .blog-markdown-section--image-left > .blog-markdown-section__body {
   grid-template-columns: minmax(300px, 1.15fr) minmax(0, 0.85fr);
+}
+
+.blog-markdown-section--author > .blog-markdown-section__body {
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.blog-markdown-section--image-left.blog-markdown-section--author .blog-markdown-section__image {
+  width: 112px;
+  height: 112px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .blog-markdown-section--image-above > .blog-markdown-section__body,
@@ -877,6 +939,12 @@
   .blog-markdown-section--image-right .blog-markdown-section__image {
     height: auto;
     max-height: 420px;
+  }
+
+  .blog-markdown-section--image-left.blog-markdown-section--author .blog-markdown-section__image {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto;
   }
 
   .blog-newsletter-modal {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import blogPosts from '../content/blogPosts';
+import '../InternalFaq.css';
 import './BlogPage.css';
 
 function renderInline(text) {
@@ -133,6 +134,74 @@ function splitSectionHeading(content) {
   };
 }
 
+function parseFaqContent(source) {
+  const items = [];
+  const footer = [];
+  let current = null;
+
+  source.replace(/\r/g, '').split('\n').forEach((rawLine) => {
+    const line = rawLine.trim();
+
+    if (line.startsWith('### ')) {
+      if (current) items.push({ ...current, answer: current.answer.join('\n').trim() });
+      current = { question: line.slice(4), answer: [] };
+      return;
+    }
+
+    if (current && /^\[[^\]]+\]\([^)]+\)$/.test(line)) {
+      items.push({ ...current, answer: current.answer.join('\n').trim() });
+      current = null;
+      footer.push(line);
+      return;
+    }
+
+    if (current) {
+      current.answer.push(rawLine);
+    } else if (line) {
+      footer.push(rawLine);
+    }
+  });
+
+  if (current) items.push({ ...current, answer: current.answer.join('\n').trim() });
+  return { items, footer: footer.join('\n').trim() };
+}
+
+function BlogFaq({ heading, source, sectionKey }) {
+  const [openIndex, setOpenIndex] = useState(0);
+  const { items, footer } = parseFaqContent(source);
+  const titleId = headingId(heading);
+
+  return (
+    <section className="blog-faq internal-faq" key={sectionKey} aria-labelledby={titleId}>
+      <h2 className="internal-faq__title" id={titleId}>{renderInline(heading)}</h2>
+      <div className="internal-faq__list">
+        {items.map((item, index) => {
+          const isOpen = openIndex === index;
+          return (
+            <article className={`internal-faq__item${isOpen ? ' is-open' : ''}`} key={item.question}>
+              <h3>
+                <button
+                  className="internal-faq__button"
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIndex(isOpen ? -1 : index)}
+                >
+                  <span>{renderInline(item.question)}</span>
+                  <span className="internal-faq__icon" aria-hidden="true" />
+                </button>
+              </h3>
+              <div className="internal-faq__answer" aria-hidden={!isOpen}>
+                <MarkdownBlocks source={item.answer} />
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      {footer && <div className="blog-faq__footer"><MarkdownBlocks source={footer} /></div>}
+    </section>
+  );
+}
+
 function MarkdownContent({ source }) {
   const sections = [];
   const expression = /:::section\s*([^\n]*)\n([\s\S]*?)\n:::/g;
@@ -164,6 +233,12 @@ function MarkdownContent({ source }) {
 
   return sections.map((section, index) => {
     const { heading, body } = splitSectionHeading(section.content);
+    const sectionKey = `${section.layout}-${index}`;
+
+    if (heading === 'FAQ' || heading === 'Frequently asked questions') {
+      return <BlogFaq heading={heading} source={body} sectionKey={sectionKey} key={sectionKey} />;
+    }
+
     const hasImage = section.image && section.layout !== 'text';
     const image = hasImage ? (
       <img
@@ -177,8 +252,8 @@ function MarkdownContent({ source }) {
 
     return (
       <section
-        className={`blog-markdown-section blog-markdown-section--${section.layout}`}
-        key={`${section.layout}-${index}`}
+        className={`blog-markdown-section blog-markdown-section--${section.layout}${section.variant ? ` blog-markdown-section--${section.variant}` : ''}`}
+        key={sectionKey}
       >
         {heading && <h2 id={headingId(heading)}>{renderInline(heading)}</h2>}
         <div className="blog-markdown-section__body">

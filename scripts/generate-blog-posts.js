@@ -75,8 +75,10 @@ const posts = fs.readdirSync(postsDirectory)
   .filter((filename) => filename.endsWith('.md') && !filename.startsWith('_'))
   .map(parsePost)
   .sort((a, b) => {
+    const dateOrder = b.sortDate.localeCompare(a.sortDate);
+    if (dateOrder !== 0) return dateOrder;
     if (a.featured !== b.featured) return a.featured ? -1 : 1;
-    return b.sortDate.localeCompare(a.sortDate);
+    return a.title.localeCompare(b.title);
   });
 
 const manifest = `// Generated from /posts by scripts/generate-blog-posts.js. Do not edit manually.\n` +
