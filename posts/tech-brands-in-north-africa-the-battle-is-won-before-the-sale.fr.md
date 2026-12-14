@@ -57,13 +57,13 @@ Et l'on oublie la crise. Une marque nouvelle n'a aucun capital de réputation po
 
 La méthode qui fonctionne tient en quatre verbes, et en une discipline : respecter la séquence.
 
-Choisir, c'est accepter de renoncer. Ouvrir tous les marchés à la fois disperse le budget et l'attention ; mieux vaut un pays pilote bien installé, choisi selon les objectifs commerciaux et la maturité de l'offre, que trois présences fragiles.
+**Choisir**, c'est accepter de renoncer. Ouvrir tous les marchés à la fois disperse le budget et l'attention ; mieux vaut un pays pilote bien installé, choisi selon les objectifs commerciaux et la maturité de l'offre, que trois présences fragiles.
 
-Comprendre, c'est cartographier avant de parler : savoir quels médias, quels journalistes, quels événements, quels leaders d'opinion et quelles institutions comptent réellement dans son secteur. Puis construire un récit local, où la promesse de la marque reste intacte mais où le récit, les preuves et la langue sont pensés pour chaque pays.
+**Comprendre**, c'est cartographier avant de parler : savoir quels médias, quels journalistes, quels événements, quels leaders d'opinion et quelles institutions comptent réellement dans son secteur. Puis construire un récit local, où la promesse de la marque reste intacte mais où le récit, les preuves et la langue sont pensés pour chaque pays.
 
-Incarner, c'est choisir et préparer ses porte-parole. Qui parle compte autant que ce qui est dit, et un dirigeant régional crédible vaut souvent mieux qu'un dirigeant du siège de passage. C'est aussi activer les [relations médias](/services/media-relations), les interviews, les tribunes et les [événements médias](/services/media-events) avec le dosage propre à chaque marché.
+**Incarner**, c'est choisir et préparer ses porte-parole. Qui parle compte autant que ce qui est dit, et un dirigeant régional crédible vaut souvent mieux qu'un dirigeant du siège de passage. C'est aussi activer les [relations médias](/services/media-relations), les interviews, les tribunes et les [événements médias](/services/media-events) avec le dosage propre à chaque marché.
 
-Durer, enfin, c'est préférer la constance à l'intensité d'un lancement, et mesurer ce qui compte vraiment. Le volume de retombées ne dit pas grand-chose. Une [veille médiatique](/services/media-monitoring) sérieuse mesure la qualité des médias obtenus, la reprise des messages clés et leur effet sur les opportunités commerciales.
+**Durer**, enfin, c'est préférer la constance à l'intensité d'un lancement, et mesurer ce qui compte vraiment. Le volume de retombées ne dit pas grand-chose. Une [veille médiatique](/services/media-monitoring) sérieuse mesure la qualité des médias obtenus, la reprise des messages clés et leur effet sur les opportunités commerciales.
 :::
 
 :::section layout="text"

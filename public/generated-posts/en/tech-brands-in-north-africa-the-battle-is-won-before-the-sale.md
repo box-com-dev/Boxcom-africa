@@ -33,7 +33,7 @@ Market entries that fail rarely lack budget or resources. They start from the wr
 
 From these assumptions come the mistakes we see almost every time. Brands arrive without a spokesperson or a local story, when a journalist does not relay an announcement but tells a story to their readers, which is [what journalists expect](/en/blog/what-makes-a-journalist-take-your-call). They wait for their first customers before showing up in the media, when reputation is built before the sale. They read the market from abroad, where you see the numbers but not the weak signals: a competitor settling in, an issue gaining ground, a sensitivity shifting. They neglect their online footprint, when anything that is not findable, clear and factual simply does not exist, for a decision-maker or for an AI assistant.
 
-And they forget about crises. A new brand has no reputation capital to absorb an incident. Continuous media monitoring and a [response plan](/en/services/communication-de-crise) ready before launch are not a luxury: they are insurance.
+And they forget about crises. A new brand has no reputation capital to absorb an incident. Continuous media monitoring and a [response plan](/en/services/crisis-communication) ready before launch are not a luxury: they are insurance.
 :::
 
 :::section layout="text"
@@ -41,13 +41,13 @@ And they forget about crises. A new brand has no reputation capital to absorb an
 
 The method that works comes down to four verbs, and one discipline: respecting the sequence.
 
-To choose is to accept giving things up. Opening every market at once spreads budget and attention too thin; one well-established pilot country, selected according to business goals and the maturity of the offer, is worth more than three fragile footholds.
+**To choose** is to accept giving things up. Opening every market at once spreads budget and attention too thin; one well-established pilot country, selected according to business goals and the maturity of the offer, is worth more than three fragile footholds.
 
-To understand is to map before speaking: knowing which media, journalists, events, opinion leaders and institutions really matter in your sector. Then to build a local narrative, where the brand promise stays intact but the story, the proof points and the language are designed for each country.
+**To understand** is to map before speaking: knowing which media, journalists, events, opinion leaders and institutions really matter in your sector. Then to build a local narrative, where the brand promise stays intact but the story, the proof points and the language are designed for each country.
 
-To embody is to choose and prepare your spokespeople. Who speaks matters as much as what is said, and a credible regional leader is often worth more than a visiting executive from headquarters. It also means activating [media relations](/en/services/media-relations), interviews, op-eds and [media events](/en/services/media-events) in the right mix for each market.
+**To embody** is to choose and prepare your spokespeople. Who speaks matters as much as what is said, and a credible regional leader is often worth more than a visiting executive from headquarters. It also means activating [media relations](/en/services/media-relations), interviews, op-eds and [media events](/en/services/media-events) in the right mix for each market.
 
-To last, finally, is to favour consistency over the intensity of a launch, and to measure what really matters. The volume of coverage says little. Serious [media monitoring](/en/services/media-monitoring) measures the quality of the outlets secured, the pick-up of key messages and their effect on business opportunities.
+**To last**, finally, is to favour consistency over the intensity of a launch, and to measure what really matters. The volume of coverage says little. Serious [media monitoring](/en/services/media-monitoring) measures the quality of the outlets secured, the pick-up of key messages and their effect on business opportunities.
 :::
 
 :::section layout="text"
