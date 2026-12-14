@@ -5,22 +5,23 @@ import './BlogPage.css';
 
 function renderInline(text) {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g);
+  const protectPunctuation = (value) => value.replace(/\s+([?!:;»])/g, '\u00a0$1');
 
   return parts.filter(Boolean).map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**')) {
-      return <strong key={index}>{part.slice(2, -2)}</strong>;
+      return <strong key={index}>{protectPunctuation(part.slice(2, -2))}</strong>;
     }
 
     if (part.startsWith('*') && part.endsWith('*')) {
-      return <em key={index}>{part.slice(1, -1)}</em>;
+      return <em key={index}>{protectPunctuation(part.slice(1, -1))}</em>;
     }
 
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link) {
-      return <a key={index} href={link[2]}>{link[1]}</a>;
+      return <a key={index} href={link[2]}>{protectPunctuation(link[1])}</a>;
     }
 
-    return part;
+    return protectPunctuation(part);
   });
 }
 

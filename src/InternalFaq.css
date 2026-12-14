@@ -67,6 +67,11 @@
   cursor: pointer;
 }
 
+.internal-faq .internal-faq__button > span:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
 .internal-faq .internal-faq__item.is-open .internal-faq__button {
   background: transparent;
 }
