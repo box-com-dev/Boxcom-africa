@@ -354,9 +354,18 @@
 }
 
 .blog-article__toc a {
-  color: #000326;
+  color: #087b88;
   font-weight: 700;
-  text-underline-offset: 3px;
+  text-decoration: none;
+}
+
+.blog-article__toc a:hover,
+.blog-article__toc a:focus-visible,
+.blog-markdown-section__text a:hover,
+.blog-markdown-section__text a:focus-visible,
+.blog-faq .internal-faq__answer a:hover,
+.blog-faq .internal-faq__answer a:focus-visible {
+  color: #ff6714;
 }
 
 .blog-article__content {
@@ -511,6 +520,13 @@
 
 .blog-article__content p {
   margin: 20px 0 0;
+}
+
+.blog-markdown-section__text a,
+.blog-faq .internal-faq__answer a {
+  color: #087b88;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .blog-article__content ul {
