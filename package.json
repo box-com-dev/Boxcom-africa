@@ -29,6 +29,7 @@
     "build": "react-scripts build",
     "postbuild": "node scripts/prerender.js",
     "validate:seo": "node scripts/validate-seo.js",
+    "validate:links": "node scripts/validate-internal-links.js",
     "validate:http": "node scripts/validate-http.js",
     "serve": "node server/index.js",
     "test": "react-scripts test",

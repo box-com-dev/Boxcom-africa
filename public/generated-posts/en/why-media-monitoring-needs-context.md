@@ -1,4 +1,4 @@
-:::section layout="image-above" image="/assets/Media%20Monitoring_Approved%20Images/Media%20Monitoring_Set%20the%20Watchlist.png" alt="A monitoring radar identifying relevant signals"
+:::section layout="image-above" image="/assets/Media%20Monitoring_Approved%20Images/Media%20Monitoring_Set%20the%20Watchlist.jpg" alt="A monitoring radar identifying relevant signals"
 ## A Mention Is Only the Starting Point
 
 Media monitoring should not stop at counting articles, broadcasts or online references. Teams need to understand who is shaping the conversation, what has changed and how the story may develop next.

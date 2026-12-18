@@ -635,15 +635,21 @@ function BlogArticle({ header, footer, post, language, posts }) {
 function BlogPage({ header, footer, slug, language = 'en' }) {
   const posts = blogPosts.filter((item) => (item.language || 'en') === language);
   const post = slug ? posts.find((item) => item.slug === slug) : null;
+  const englishPost = post
+    ? blogPosts.find((item) => item.language === 'en' && item.translationKey === post.translationKey)
+    : null;
+  const frenchPost = post
+    ? blogPosts.find((item) => item.language === 'fr' && item.translationKey === post.translationKey)
+    : null;
   const copy = blogCopy[language];
   const blogRoot = language === 'fr' ? '/blog' : '/en/blog';
 
   useEffect(() => {
     const previousTitle = document.title;
     const alternateDefinitions = [
-      { language: 'en', href: `https://www.boxcomafrica.com/en/blog${post ? `/${post.slug}` : ''}` },
-      { language: 'fr', href: `https://www.boxcomafrica.com/blog${post ? `/${post.slug}` : ''}` },
-      { language: 'x-default', href: `https://www.boxcomafrica.com/blog${post ? `/${post.slug}` : ''}` },
+      { language: 'en', href: `https://www.boxcomafrica.com/en/blog${englishPost ? `/${englishPost.slug}` : ''}` },
+      { language: 'fr', href: `https://www.boxcomafrica.com/blog${frenchPost ? `/${frenchPost.slug}` : ''}` },
+      { language: 'x-default', href: `https://www.boxcomafrica.com/blog${frenchPost ? `/${frenchPost.slug}` : ''}` },
     ];
     const alternateLinks = alternateDefinitions.map(({ language, href }) => {
       let link = document.head.querySelector(`link[rel="alternate"][hreflang="${language}"]`);
@@ -670,7 +676,7 @@ function BlogPage({ header, footer, slug, language = 'en' }) {
         else link.setAttribute('href', previousHref);
       });
     };
-  }, [blogRoot, language, post]);
+  }, [blogRoot, englishPost, frenchPost, language, post]);
 
   if (slug && !post) {
     return (

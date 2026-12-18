@@ -77,5 +77,5 @@ Rien de tout cela ne revient à devenir une marque différente dans chaque pays.
 
 [Vous préparez une campagne sur plusieurs marchés africains ? Parlons-en avant que la création soit figée, pas après.](/contact?from=blog-localisation)
 
-Cet article fait partie d’une série de quatre sur la façon dont la communication fonctionne sur les marchés africains. Les autres traitent de [ce qui pousse un journaliste à décrocher](/blog/what-makes-a-journalist-take-your-call), et de [la différence entre être visible lors d’un grand moment et y être pertinent](/blog/what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup).
+Cet article fait partie d’une série de quatre sur la façon dont la communication fonctionne sur les marchés africains. Les autres traitent de [ce qui pousse un journaliste à décrocher](/blog/ce-qui-pousse-un-journaliste-a-decrocher), et de [la différence entre être visible lors d’un grand moment et y être pertinent](/blog/ce-que-la-can-2025-a-appris-aux-marques-au-maroc-avant-le-mondial-2030).
 :::

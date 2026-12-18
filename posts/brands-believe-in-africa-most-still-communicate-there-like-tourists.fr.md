@@ -11,7 +11,7 @@ bodyIntro: "La conviction n’est plus le problème. L’exécution, si. La plup
 featured: true
 language: "fr"
 translationKey: "brands-believe-in-africa-most-still-communicate-there-like-tourists"
-slug: "brands-believe-in-africa-most-still-communicate-there-like-tourists"
+slug: "les-marques-croient-en-l-afrique-la-plupart-y-communiquent-encore-en-touristes"
 ---
 
 :::section layout="text"
@@ -79,7 +79,7 @@ Une marque n’a pas besoin de communiquer à l’identique partout pour rester 
 :::section layout="text"
 ## La suite sur ce blog
 
-Dans les semaines à venir, nous publierons ce que nous avons appris sur [l’écart entre traduction et localisation](/blog/what-gets-lost-between-translation-and-localization), sur [la manière dont nous choisissons les journalistes au Maroc et ailleurs en Afrique](/blog/what-makes-a-journalist-take-your-call), et sur [ce que les grands moments de marque nous enseignent en matière de pertinence culturelle](/blog/what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup).
+Dans les semaines à venir, nous publierons ce que nous avons appris sur [l’écart entre traduction et localisation](/blog/traduire-ou-localiser-ce-qui-se-perd-entre-les-deux), sur [la manière dont nous choisissons les journalistes au Maroc et ailleurs en Afrique](/blog/ce-qui-pousse-un-journaliste-a-decrocher), et sur [ce que les grands moments de marque nous enseignent en matière de pertinence culturelle](/blog/ce-que-la-can-2025-a-appris-aux-marques-au-maroc-avant-le-mondial-2030).
 
 [Vous vous développez en Afrique ou d’un marché africain à l’autre ? Dites-nous où vous voulez aller, nous vous montrerons comment y arriver.](/contact?from=blog-africa)
 :::

@@ -19,6 +19,7 @@ const articles = [
   },
   {
     file: 'Article_1_-_Les_marques_croient_en_lAfrique_FR.docx', language: 'fr', slug: 'brands-believe-in-africa-most-still-communicate-there-like-tourists',
+    localizedSlug: 'les-marques-croient-en-l-afrique-la-plupart-y-communiquent-encore-en-touristes',
     image: '/assets/blog/brands-believe-africa/hero-samsung-media-event.webp', imageAlt: 'Invités participant à un événement média de BOXCOM Africa au Maroc', category: 'Marchés africains', featured: true,
     headings: [3, 8, 12, 16, 18, 25, 28], sourceName: 'africa',
   },
@@ -29,6 +30,7 @@ const articles = [
   },
   {
     file: 'Article_2_-_Quest-ce_qui_pousse_un_journaliste_a_decrocher_FR.docx', language: 'fr', slug: 'what-makes-a-journalist-take-your-call',
+    localizedSlug: 'ce-qui-pousse-un-journaliste-a-decrocher',
     image: '/assets/Media%20Relations_Approved%20Images/media-relations-conversations.jpg', imageAlt: 'Journalistes et équipes de tournage couvrant un sujet média', category: 'Relations médias',
     headings: [3, 7, 14, 19, 26, 33], sourceName: 'journaliste',
   },
@@ -39,6 +41,7 @@ const articles = [
   },
   {
     file: 'Article_3_-_Traduire_ou_localiser_FR.docx', language: 'fr', slug: 'what-gets-lost-between-translation-and-localization',
+    localizedSlug: 'traduire-ou-localiser-ce-qui-se-perd-entre-les-deux',
     image: '/assets/Our%20Projects_Approved%20Images/our-projects-header.jpg', imageAlt: 'Carte stratégique de l’Afrique représentant la localisation des campagnes', category: 'Localisation',
     headings: [3, 9, 14, 20, 25, 30], sourceName: 'localisation',
   },
@@ -49,6 +52,7 @@ const articles = [
   },
   {
     file: 'Article_4_-_Ce_que_la_CAN_2025_a_appris_aux_marques_au_Maroc_FR.docx', language: 'fr', slug: 'what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup',
+    localizedSlug: 'ce-que-la-can-2025-a-appris-aux-marques-au-maroc-avant-le-mondial-2030',
     image: '/assets/blog/afcon-2030/morocco-football-stadium.webp', imageAlt: 'Supporters marocains dans un stade lors d’un match en soirée', category: 'Stratégie de marque',
     headings: [3, 8, 16, 22, 27, 34], sourceName: 'can',
   },
@@ -62,10 +66,10 @@ const seriesLinks = {
     'what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup': '[what makes a journalist take your call](/en/blog/what-makes-a-journalist-take-your-call), and [what gets lost between translating a campaign and localizing it](/en/blog/what-gets-lost-between-translation-and-localization)',
   },
   fr: {
-    'brands-believe-in-africa-most-still-communicate-there-like-tourists': '[l’écart entre traduction et localisation](/blog/what-gets-lost-between-translation-and-localization), sur [la manière dont nous choisissons les journalistes au Maroc et ailleurs en Afrique](/blog/what-makes-a-journalist-take-your-call), et sur [ce que les grands moments de marque nous enseignent en matière de pertinence culturelle](/blog/what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup)',
-    'what-makes-a-journalist-take-your-call': '[des raisons pour lesquelles les campagnes globales sous-performent lorsqu’elles sont traduites plutôt que localisées](/blog/what-gets-lost-between-translation-and-localization), et de [ce que les grands moments de marque nous apprennent sur la différence entre visibilité et pertinence](/blog/what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup)',
-    'what-gets-lost-between-translation-and-localization': '[ce qui pousse un journaliste à décrocher](/blog/what-makes-a-journalist-take-your-call), et de [la différence entre être visible lors d’un grand moment et y être pertinent](/blog/what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup)',
-    'what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup': '[ce qui pousse un journaliste à décrocher](/blog/what-makes-a-journalist-take-your-call), et de [ce qui se perd entre traduire une campagne et la localiser](/blog/what-gets-lost-between-translation-and-localization)',
+    'brands-believe-in-africa-most-still-communicate-there-like-tourists': '[l’écart entre traduction et localisation](/blog/traduire-ou-localiser-ce-qui-se-perd-entre-les-deux), sur [la manière dont nous choisissons les journalistes au Maroc et ailleurs en Afrique](/blog/ce-qui-pousse-un-journaliste-a-decrocher), et sur [ce que les grands moments de marque nous enseignent en matière de pertinence culturelle](/blog/ce-que-la-can-2025-a-appris-aux-marques-au-maroc-avant-le-mondial-2030)',
+    'what-makes-a-journalist-take-your-call': '[des raisons pour lesquelles les campagnes globales sous-performent lorsqu’elles sont traduites plutôt que localisées](/blog/traduire-ou-localiser-ce-qui-se-perd-entre-les-deux), et de [ce que les grands moments de marque nous apprennent sur la différence entre visibilité et pertinence](/blog/ce-que-la-can-2025-a-appris-aux-marques-au-maroc-avant-le-mondial-2030)',
+    'what-gets-lost-between-translation-and-localization': '[ce qui pousse un journaliste à décrocher](/blog/ce-qui-pousse-un-journaliste-a-decrocher), et de [la différence entre être visible lors d’un grand moment et y être pertinent](/blog/ce-que-la-can-2025-a-appris-aux-marques-au-maroc-avant-le-mondial-2030)',
+    'what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup': '[ce qui pousse un journaliste à décrocher](/blog/ce-qui-pousse-un-journaliste-a-decrocher), et de [ce qui se perd entre traduire une campagne et la localiser](/blog/traduire-ou-localiser-ce-qui-se-perd-entre-les-deux)',
   },
 };
 
@@ -131,7 +135,7 @@ articles.forEach((article) => {
     `featured: ${article.featured === true}`,
     `language: ${quote(article.language)}`,
     `translationKey: ${quote(article.slug)}`,
-    `slug: ${quote(article.slug)}`,
+    `slug: ${quote(article.localizedSlug || article.slug)}`,
     '---',
     '',
     body,

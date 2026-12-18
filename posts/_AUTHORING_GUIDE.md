@@ -22,7 +22,7 @@ slug: "article-url-slug"
 ---
 ```
 
-Use `language: "fr"` for French posts. English articles are published under `/en/blog/<slug>` and French articles under `/blog/<slug>`. Give translated pairs the same `translationKey` and `slug`; use a `.fr.md` filename for the French source.
+Use `language: "fr"` for French posts. English articles are published under `/en/blog/<slug>` and French articles under `/blog/<slug>`. Give translated pairs the same `translationKey`, but use a localized `slug` for each language; use a `.fr.md` filename for the French source.
 
 Available section layouts:
 

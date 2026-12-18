@@ -11,7 +11,7 @@ bodyIntro: "Les relations presse ne s’allument pas le jour où l’on a une an
 featured: false
 language: "fr"
 translationKey: "what-makes-a-journalist-take-your-call"
-slug: "what-makes-a-journalist-take-your-call"
+slug: "ce-qui-pousse-un-journaliste-a-decrocher"
 ---
 
 :::section layout="text"
@@ -97,5 +97,5 @@ Rien de tout cela ne s’achète au moment où l’on en a besoin. Soit c’est 
 
 [Vous réfléchissez à vos relations presse au-delà de la prochaine annonce ? C’est la conversation que nous préférons avoir.](/contact?from=blog-journaliste)
 
-Cet article fait partie d’une série de quatre sur la façon dont la communication fonctionne réellement sur les marchés africains. Les autres traitent [des raisons pour lesquelles les campagnes globales sous-performent lorsqu’elles sont traduites plutôt que localisées](/blog/what-gets-lost-between-translation-and-localization), et de [ce que les grands moments de marque nous apprennent sur la différence entre visibilité et pertinence](/blog/what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup).
+Cet article fait partie d’une série de quatre sur la façon dont la communication fonctionne réellement sur les marchés africains. Les autres traitent [des raisons pour lesquelles les campagnes globales sous-performent lorsqu’elles sont traduites plutôt que localisées](/blog/traduire-ou-localiser-ce-qui-se-perd-entre-les-deux), et de [ce que les grands moments de marque nous apprennent sur la différence entre visibilité et pertinence](/blog/ce-que-la-can-2025-a-appris-aux-marques-au-maroc-avant-le-mondial-2030).
 :::

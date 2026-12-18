@@ -3,7 +3,7 @@
 
 Les arguments sont connus : une population jeune et connectée, des États et des entreprises engagés dans leur transformation numérique, des écosystèmes de startups qui se structurent, et une position de carrefour entre l'Europe, le Moyen-Orient et l'Afrique subsaharienne.
 
-Ce qu'on dit moins, c'est que ces atouts attirent tout le monde en même temps. Une marque qui arrive aujourd'hui n'entre pas sur un marché vierge. Elle entre sur un marché où les décideurs sont sollicités en permanence et où la différence ne se fait plus sur la promesse, mais sur la confiance. Beaucoup de marques l'oublient et continuent de [communiquer en touristes](/blog/brands-believe-in-africa-most-still-communicate-there-like-tourists) : elles parlent de la région sans jamais parler à la région.
+Ce qu'on dit moins, c'est que ces atouts attirent tout le monde en même temps. Une marque qui arrive aujourd'hui n'entre pas sur un marché vierge. Elle entre sur un marché où les décideurs sont sollicités en permanence et où la différence ne se fait plus sur la promesse, mais sur la confiance. Beaucoup de marques l'oublient et continuent de [communiquer en touristes](/blog/les-marques-croient-en-l-afrique-la-plupart-y-communiquent-encore-en-touristes) : elles parlent de la région sans jamais parler à la région.
 :::
 
 :::section layout="text"
@@ -11,7 +11,7 @@ Ce qu'on dit moins, c'est que ces atouts attirent tout le monde en même temps. 
 
 C'est une catégorie utile pour un comité de direction, pas pour une stratégie de communication. Sur le terrain, trois différences décident de tout.
 
-La première est la langue, qui est d'abord un choix de cible. L'arabe est partout, mais le français reste une langue d'affaires et de presse majeure au Maroc, en Algérie et en Tunisie, tandis que l'Égypte fonctionne en arabe, avec l'anglais comme langue professionnelle. Choisir sa langue, c'est choisir à qui l'on parle. Et un message n'est jamais simplement traduit : il doit être [adapté, pas seulement traduit](/blog/what-gets-lost-between-translation-and-localization), sinon il garde les mots et perd l'intention. C'est pour cette raison que nous travaillons en français, en arabe, en anglais et en portugais, et en tamazight si besoin.
+La première est la langue, qui est d'abord un choix de cible. L'arabe est partout, mais le français reste une langue d'affaires et de presse majeure au Maroc, en Algérie et en Tunisie, tandis que l'Égypte fonctionne en arabe, avec l'anglais comme langue professionnelle. Choisir sa langue, c'est choisir à qui l'on parle. Et un message n'est jamais simplement traduit : il doit être [adapté, pas seulement traduit](/blog/traduire-ou-localiser-ce-qui-se-perd-entre-les-deux), sinon il garde les mots et perd l'intention. C'est pour cette raison que nous travaillons en français, en arabe, en anglais et en portugais, et en tamazight si besoin.
 
 La deuxième est le paysage médiatique, qui ne s'exporte pas. Une couverture remarquée à Casablanca ne dit rien à un lecteur du Caire. Chaque pays a ses titres de référence, ses journalistes spécialisés, ses formats et ses délais. Un plan média régional unique est presque toujours un plan média faible partout.
 
@@ -31,7 +31,7 @@ Prendre la parole dans la langue du pays, sur les sujets du pays, envoie aussi u
 
 Les entrées de marché qui échouent ne manquent généralement ni de budget ni de moyens. Elles partent d'un mauvais postulat : traiter la région comme un bloc, se contenter de traduire, piloter à distance.
 
-De ces postulats découlent les erreurs que l'on retrouve presque toujours. On arrive sans porte-parole ni histoire locale, alors qu'un journaliste ne relaie pas une annonce : il raconte une histoire à ses lecteurs, et c'est [ce qu'attendent les journalistes](/blog/what-makes-a-journalist-take-your-call). On attend les premiers clients pour exister dans les médias, alors que la réputation se construit avant la vente. On lit le marché depuis l'étranger, où l'on voit les chiffres mais pas les signaux faibles : un concurrent qui s'installe, un sujet qui monte, une sensibilité qui change. On néglige son empreinte en ligne, alors que ce qui n'est pas trouvable, clair et factuel n'existe ni pour un décideur ni pour un assistant IA.
+De ces postulats découlent les erreurs que l'on retrouve presque toujours. On arrive sans porte-parole ni histoire locale, alors qu'un journaliste ne relaie pas une annonce : il raconte une histoire à ses lecteurs, et c'est [ce qu'attendent les journalistes](/blog/ce-qui-pousse-un-journaliste-a-decrocher). On attend les premiers clients pour exister dans les médias, alors que la réputation se construit avant la vente. On lit le marché depuis l'étranger, où l'on voit les chiffres mais pas les signaux faibles : un concurrent qui s'installe, un sujet qui monte, une sensibilité qui change. On néglige son empreinte en ligne, alors que ce qui n'est pas trouvable, clair et factuel n'existe ni pour un décideur ni pour un assistant IA.
 
 Et l'on oublie la crise. Une marque nouvelle n'a aucun capital de réputation pour amortir un incident. Une veille médias continue et un [dispositif de réponse](/services/communication-de-crise) prêt avant le lancement ne sont pas un luxe : c'est une assurance.
 :::
@@ -45,9 +45,9 @@ La méthode qui fonctionne tient en quatre verbes, et en une discipline : respec
 
 **Comprendre**, c'est cartographier avant de parler : savoir quels médias, quels journalistes, quels événements, quels leaders d'opinion et quelles institutions comptent réellement dans son secteur. Puis construire un récit local, où la promesse de la marque reste intacte mais où le récit, les preuves et la langue sont pensés pour chaque pays.
 
-**Incarner**, c'est choisir et préparer ses porte-parole. Qui parle compte autant que ce qui est dit, et un dirigeant régional crédible vaut souvent mieux qu'un dirigeant du siège de passage. C'est aussi activer les [relations médias](/services/media-relations), les interviews, les tribunes et les [événements médias](/services/media-events) avec le dosage propre à chaque marché.
+**Incarner**, c'est choisir et préparer ses porte-parole. Qui parle compte autant que ce qui est dit, et un dirigeant régional crédible vaut souvent mieux qu'un dirigeant du siège de passage. C'est aussi activer les [relations médias](/services/relations-medias), les interviews, les tribunes et les [événements médias](/services/evenements-medias) avec le dosage propre à chaque marché.
 
-**Durer**, enfin, c'est préférer la constance à l'intensité d'un lancement, et mesurer ce qui compte vraiment. Le volume de retombées ne dit pas grand-chose. Une [veille médiatique](/services/media-monitoring) sérieuse mesure la qualité des médias obtenus, la reprise des messages clés et leur effet sur les opportunités commerciales.
+**Durer**, enfin, c'est préférer la constance à l'intensité d'un lancement, et mesurer ce qui compte vraiment. Le volume de retombées ne dit pas grand-chose. Une [veille médiatique](/services/veille-mediatique) sérieuse mesure la qualité des médias obtenus, la reprise des messages clés et leur effet sur les opportunités commerciales.
 :::
 
 :::section layout="text"
@@ -55,7 +55,7 @@ La méthode qui fonctionne tient en quatre verbes, et en une discipline : respec
 
 Longtemps, les marques ont dû choisir entre la cohérence d'une agence internationale et la finesse d'un partenaire local. Ce choix n'a plus lieu d'être. L'agence internationale garantit la cohérence globale ; l'agence locale apporte ce qu'aucun siège ne peut acheter : la connaissance intime des médias, des journalistes et des codes du marché.
 
-C'est le sens de notre rôle de représentant en Afrique du Nord, Égypte incluse, de [Convoy](https://www.rlyl.com/fr/global-pr-network/), le premier groupe international d'agences spécialisé dans les relations presse tech B2B, qui réunit plus de 40 agences partenaires indépendantes et plus de 600 consultants RP dans plus de 100 pays. C'est aussi ce que nous avons fait concrètement pour le [lancement d'inDrive en Algérie](/projects/indrive), ou auprès de marques comme [Samsung](/projects/samsung) au Maroc.
+C'est le sens de notre rôle de représentant en Afrique du Nord, Égypte incluse, de [Convoy](https://www.rlyl.com/fr/global-pr-network/), le premier groupe international d'agences spécialisé dans les relations presse tech B2B, qui réunit plus de 40 agences partenaires indépendantes et plus de 600 consultants RP dans plus de 100 pays. C'est aussi ce que nous avons fait concrètement pour le [lancement d'inDrive en Algérie](/etudes-de-cas/indrive), ou auprès de marques comme [Samsung](/etudes-de-cas/samsung) au Maroc.
 
 L'Afrique du Nord récompense les marques qui viennent pour durer. Elles se reconnaissent vite : elles écoutent avant de parler, elles parlent la langue de chaque pays, et elles comprennent que la confiance ne s'importe pas. Elle se construit, sur place.
 :::
@@ -87,5 +87,5 @@ C'est même la configuration la plus efficace. L'agence internationale garantit 
 :::
 
 :::section layout="image-left" variant="author" image="/assets/blog/tech-brands-north-africa/salwa-lhachimi.png" alt="Salwa Lhachimi"
-[Salwa Lhachimi](https://www.linkedin.com/in/salwa-lhachimi-3855123b) est cofondatrice de [Boxcom](https://www.box-com.com/) et associée de [Boxcom Africa](/about), agences de communication et de relations presse basées à Casablanca. Elle conseille depuis plus de dix ans les marques tech et B2B dans leur stratégie de réputation au Maroc et en Afrique.
+[Salwa Lhachimi](https://www.linkedin.com/in/salwa-lhachimi-3855123b) est cofondatrice de [Boxcom](https://www.box-com.com/) et associée de [Boxcom Africa](/a-propos), agences de communication et de relations presse basées à Casablanca. Elle conseille depuis plus de dix ans les marques tech et B2B dans leur stratégie de réputation au Maroc et en Afrique.
 :::

@@ -5,6 +5,8 @@ const babel = require('@babel/core');
 const root = path.resolve(__dirname, '..');
 const buildDirectory = path.join(root, 'build');
 const configuredRoutes = require(path.join(root, 'config', 'public-routes.json'));
+const localizedRoutePairs = require(path.join(root, 'config', 'localized-route-pairs.json'));
+const englishToFrenchRoutes = Object.fromEntries(Object.entries(localizedRoutePairs).map(([fr, en]) => [en, fr]));
 process.env.PUBLIC_URL = process.env.PUBLIC_URL || '';
 
 require.extensions['.css'] = () => {};
@@ -94,25 +96,25 @@ const defaultSocialImage = {
 
 const pageSocialImages = {
   '/contact': 'about-contact-v3.png',
-  '/about': 'about-fr-v4.png',
+  '/a-propos': 'about-fr-v4.png',
   '/en/about': 'about-en-v4.png',
   '/services': 'services-v4.jpg',
   '/en/services': 'services-v4.jpg',
-  '/services/media-relations': 'media-relations-fr-v7.png',
+  '/services/relations-medias': 'media-relations-fr-v7.png',
   '/en/services/media-relations': 'media-relations-v4.jpg',
-  '/services/media-events': 'media-events-v4.jpg',
+  '/services/evenements-medias': 'media-events-v4.jpg',
   '/en/services/media-events': 'media-events-en-v7.png',
-  '/services/media-monitoring': 'media-monitoring-fr-v8.png',
+  '/services/veille-mediatique': 'media-monitoring-fr-v8.png',
   '/en/services/media-monitoring': 'media-monitoring-v7.png',
-  '/services/social-pr': 'social-pr-v4.jpg',
+  '/services/rp-sociale': 'social-pr-v4.jpg',
   '/en/services/social-pr': 'social-pr-v4.jpg',
-  '/services/pr-content-creation': 'pr-content-creation-v4.jpg',
+  '/services/creation-contenu-rp': 'pr-content-creation-v4.jpg',
   '/en/services/pr-content-creation': 'pr-content-creation-en-v7.png',
-  '/services/influencer-relations': 'influencer-relations-v5.jpg',
+  '/services/relations-influenceurs': 'influencer-relations-v5.jpg',
   '/en/services/influencer-relations': 'influencer-relations-v5.jpg',
   '/services/communication-de-crise': 'crisis-communication-v6.png',
   '/en/services/crisis-communication': 'crisis-communication-v6.png',
-  '/projects': 'projects-fr-v8.png',
+  '/etudes-de-cas': 'projects-fr-v8.png',
   '/en/projects': 'projects-v7.png',
 };
 
@@ -135,7 +137,7 @@ function pageSocialImageSize(filename) {
 // Other pages use their header photo, then the 1200x630 brand image.
 function socialImageFor(markup, post) {
   if (post?.image) {
-    const dedicatedPreview = `/assets/social/blog/${post.slug}-v3.jpg`;
+    const dedicatedPreview = `/assets/social/blog/${post.translationKey || post.slug}-v3.jpg`;
     const hasDedicatedPreview = fs.existsSync(path.join(root, 'public', dedicatedPreview));
     const imagePath = hasDedicatedPreview ? dedicatedPreview : post.image;
     return {
@@ -373,17 +375,27 @@ function applyMetadata(html, route, markup, metadata) {
       `<meta property="og:image:height" content="${metadata.image.height}" />`,
     ]
     : [];
-  const languagePairs = {
-    '/services/communication-de-crise': '/en/services/crisis-communication',
-    '/en/services/crisis-communication': '/services/communication-de-crise',
-  };
-  const englishRoute = route === '/services/communication-de-crise'
-    ? languagePairs[route]
+  const routeLanguage = route === '/en' || route.startsWith('/en/') ? 'en' : 'fr';
+  const routeBlogPost = /^(?:\/en)?\/blog\//.test(route)
+    ? blogPosts.find((post) => post.language === routeLanguage && post.slug === route.split('/').pop())
+    : null;
+  const pairedEnglishPost = routeBlogPost
+    ? blogPosts.find((post) => post.language === 'en' && post.translationKey === routeBlogPost.translationKey)
+    : null;
+  const pairedFrenchPost = routeBlogPost
+    ? blogPosts.find((post) => post.language === 'fr' && post.translationKey === routeBlogPost.translationKey)
+    : null;
+  const englishRoute = pairedEnglishPost
+    ? `/en/blog/${pairedEnglishPost.slug}`
+    : localizedRoutePairs[route]
+    ? localizedRoutePairs[route]
     : route === '/en' || route.startsWith('/en/')
     ? route
     : route === '/' ? '/en' : `/en${route}`;
-  const frenchRoute = route === '/en/services/crisis-communication'
-    ? languagePairs[route]
+  const frenchRoute = pairedFrenchPost
+    ? `/blog/${pairedFrenchPost.slug}`
+    : englishToFrenchRoutes[route]
+    ? englishToFrenchRoutes[route]
     : route === '/en'
     ? '/'
     : route.startsWith('/en/') ? route.slice(3) : route;
@@ -467,7 +479,7 @@ const rss = [
   '  <description>PR, media relations and African market insights from BOXCOM Africa.</description>',
   '  <language>en</language>',
   `  <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />`,
-  ...blogPosts.flatMap((post) => {
+  ...blogPosts.filter((post) => post.language === 'en').flatMap((post) => {
     const url = `${siteUrl}/en/blog/${post.slug}`;
     return [
       '  <item>',

@@ -4,28 +4,30 @@ const path = require('path');
 const root = path.resolve(__dirname, '..');
 const buildDirectory = path.join(root, 'build');
 const routes = require(path.join(root, 'config', 'public-routes.json'));
+const generatedPostsSource = fs.readFileSync(path.join(root, 'src', 'content', 'generatedBlogPosts.js'), 'utf8');
+const blogPosts = JSON.parse(generatedPostsSource.match(/const posts = ([\s\S]*?);\n\nexport default posts;/)[1]);
 const siteUrl = (process.env.SITE_URL || 'https://www.boxcomafrica.com').replace(/\/$/, '');
 const pageSocialImages = {
   '/contact': 'about-contact-v3.png',
-  '/about': 'about-fr-v4.png',
+  '/a-propos': 'about-fr-v4.png',
   '/en/about': 'about-en-v4.png',
   '/services': 'services-v4.jpg',
   '/en/services': 'services-v4.jpg',
-  '/services/media-relations': 'media-relations-fr-v7.png',
+  '/services/relations-medias': 'media-relations-fr-v7.png',
   '/en/services/media-relations': 'media-relations-v4.jpg',
-  '/services/media-events': 'media-events-v4.jpg',
+  '/services/evenements-medias': 'media-events-v4.jpg',
   '/en/services/media-events': 'media-events-en-v7.png',
-  '/services/media-monitoring': 'media-monitoring-fr-v8.png',
+  '/services/veille-mediatique': 'media-monitoring-fr-v8.png',
   '/en/services/media-monitoring': 'media-monitoring-v7.png',
-  '/services/social-pr': 'social-pr-v4.jpg',
+  '/services/rp-sociale': 'social-pr-v4.jpg',
   '/en/services/social-pr': 'social-pr-v4.jpg',
-  '/services/pr-content-creation': 'pr-content-creation-v4.jpg',
+  '/services/creation-contenu-rp': 'pr-content-creation-v4.jpg',
   '/en/services/pr-content-creation': 'pr-content-creation-en-v7.png',
-  '/services/influencer-relations': 'influencer-relations-v5.jpg',
+  '/services/relations-influenceurs': 'influencer-relations-v5.jpg',
   '/en/services/influencer-relations': 'influencer-relations-v5.jpg',
   '/services/communication-de-crise': 'crisis-communication-v6.png',
   '/en/services/crisis-communication': 'crisis-communication-v6.png',
-  '/projects': 'projects-fr-v8.png',
+  '/etudes-de-cas': 'projects-fr-v8.png',
   '/en/projects': 'projects-v7.png',
 };
 
@@ -87,9 +89,12 @@ routes.forEach((route) => {
     const secureImage = html.match(/<meta property="og:image:secure_url" content="([^"]+)"/i)?.[1];
     const twitterImage = html.match(/<meta name="twitter:image" content="([^"]+)"/i)?.[1];
     const featuredSlug = html.match(/class="blog-featured__image" href="[^"]*\/([^/"]+)"/i)?.[1];
-    const socialSlug = route === '/blog' || route === '/en/blog'
+    const routePost = /^(?:\/en)?\/blog\//.test(route)
+      ? blogPosts.find((post) => post.slug === route.split('/').pop() && post.language === expectedLanguage)
+      : null;
+    const socialSlug = routePost?.translationKey || (route === '/blog' || route === '/en/blog'
       ? featuredSlug
-      : route.split('/').pop();
+      : route.split('/').pop());
     const dedicatedSocialImage = socialSlug
       ? `${siteUrl}/assets/social/blog/${socialSlug}-v3.jpg`
       : null;
@@ -198,8 +203,8 @@ routes.forEach((route) => {
 });
 
 const rss = fs.readFileSync(path.join(buildDirectory, 'rss.xml'), 'utf8');
-const postCount = fs.readdirSync(path.join(root, 'posts')).filter((name) => name.endsWith('.md') && !name.startsWith('_')).length;
-if ((rss.match(/<item>/g) || []).length !== postCount) fail('RSS item count does not match published posts');
+const englishPostCount = blogPosts.filter((post) => post.language === 'en').length;
+if ((rss.match(/<item>/g) || []).length !== englishPostCount) fail('RSS item count does not match published English posts');
 
 const llms = fs.readFileSync(path.join(buildDirectory, 'llms.txt'), 'utf8');
 routes.forEach((route) => {
@@ -209,4 +214,4 @@ routes.forEach((route) => {
 const notFound = fs.readFileSync(path.join(buildDirectory, '404.html'), 'utf8');
 if (!notFound.includes('name="robots" content="noindex"')) fail('404 page is not marked noindex');
 
-console.log(`SEO validation passed for ${routes.length} pre-rendered routes and ${postCount} RSS posts.`);
+console.log(`SEO validation passed for ${routes.length} pre-rendered routes and ${englishPostCount} RSS posts.`);

@@ -35,6 +35,7 @@ import {
   SamsungCaseStudyPage,
 } from './pages/AdditionalCaseStudyPages';
 import BlogPage from './pages/BlogPage';
+import blogPosts from './content/generatedBlogPosts';
 import FrenchContactPage from './pages/FrenchContactPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import { installContactFormHandler } from './utils/contactForms';
@@ -57,9 +58,9 @@ const menuItems = [
 const frenchMenuItems = [
   { label: 'Accueil', href: '/' },
   { label: 'Services', href: '/services' },
-  { label: 'Études de cas', href: '/projects' },
+  { label: 'Études de cas', href: '/etudes-de-cas' },
   { label: 'Blog', href: '/blog' },
-  { label: 'À propos', href: '/about' },
+  { label: 'À propos', href: '/a-propos' },
 ];
 
 const fallbackServiceItems = [
@@ -406,7 +407,7 @@ function App() {
   const isMobileClientsCarousel = viewportWidth <= 640;
   const visibleClientLogos = clientLogos;
   const normalizedRoute = currentRoute || '/';
-  const projectsQuery = (normalizedRoute.startsWith('/en/projects?') || normalizedRoute.startsWith('/projects?'))
+  const projectsQuery = (normalizedRoute.startsWith('/en/projects?') || normalizedRoute.startsWith('/etudes-de-cas?'))
     ? new URLSearchParams(normalizedRoute.slice(normalizedRoute.indexOf('?') + 1))
     : null;
   const selectedMediaSlug = projectsQuery?.get('media') || '';
@@ -418,7 +419,7 @@ function App() {
   const displayedProjectItems = isFrenchHomePage
     ? projectItems.map((item) => ({
         ...item,
-        href: item.href.replace('/en/projects/', '/projects/'),
+        href: item.href.replace('/en/projects/', '/etudes-de-cas/'),
         category: {
           'Media Relations': 'Relations médias',
           'Product Launch': 'Lancement de produit',
@@ -438,12 +439,12 @@ function App() {
   const isFrenchContactPage = normalizedRoute === '/contact' || normalizedRoute.startsWith('/contact?');
   const isCrisisContact = new URLSearchParams(normalizedRoute.split('?')[1] || '').get('from') === 'crisis';
   const isPrivacyPolicyPage = normalizedRoute === '/en/privacy';
-  const isFrenchPrivacyPolicyPage = normalizedRoute === '/privacy';
+  const isFrenchPrivacyPolicyPage = normalizedRoute === '/politique-de-confidentialite';
   const isAboutUsPage = normalizedRoute === '/en/about';
-  const isFrenchAboutUsPage = normalizedRoute === '/about';
+  const isFrenchAboutUsPage = normalizedRoute === '/a-propos';
   const isProjectsPage = normalizedRoute === '/en/projects' || normalizedRoute.startsWith('/en/projects?');
-  const isFrenchProjectsPage = normalizedRoute === '/projects' || normalizedRoute.startsWith('/projects?');
-  const frenchCaseStudyMatch = normalizedRoute.match(/^\/projects\/([^/?]+)$/);
+  const isFrenchProjectsPage = normalizedRoute === '/etudes-de-cas' || normalizedRoute.startsWith('/etudes-de-cas?');
+  const frenchCaseStudyMatch = normalizedRoute.match(/^\/etudes-de-cas\/([^/?]+)$/);
   const frenchCaseStudySlugs = new Set([
     'defacto', 'ntt-data', 'modanisa', 'garena', 'gwm', 'elm', 'mifa',
     'agriedge', 'dilitrust', 'eqdom', 'everis', 'samsung', 'indrive',
@@ -466,25 +467,35 @@ function App() {
   const isServicesOverviewPage = normalizedRoute === '/en/services';
   const isFrenchServicesOverviewPage = normalizedRoute === '/services';
   const isInfluencerRelationsPage = normalizedRoute === '/en/services/influencer-relations';
-  const isFrenchInfluencerRelationsPage = normalizedRoute === '/services/influencer-relations';
+  const isFrenchInfluencerRelationsPage = normalizedRoute === '/services/relations-influenceurs';
   const isMediaEventsPage = normalizedRoute === '/en/services/media-events';
-  const isFrenchMediaEventsPage = normalizedRoute === '/services/media-events';
+  const isFrenchMediaEventsPage = normalizedRoute === '/services/evenements-medias';
   const isMediaMonitoringPage = normalizedRoute === '/en/services/media-monitoring';
-  const isFrenchMediaMonitoringPage = normalizedRoute === '/services/media-monitoring';
+  const isFrenchMediaMonitoringPage = normalizedRoute === '/services/veille-mediatique';
   const isMediaRelationsPage = normalizedRoute === '/en/services/media-relations';
-  const isFrenchMediaRelationsPage = normalizedRoute === '/services/media-relations';
+  const isFrenchMediaRelationsPage = normalizedRoute === '/services/relations-medias';
   const isCrisisCommunicationPage = normalizedRoute === '/en/services/crisis-communication';
   const isFrenchCrisisCommunicationPage = normalizedRoute === '/services/communication-de-crise';
   const isPRContentCreationPage = normalizedRoute === '/en/services/pr-content-creation';
-  const isFrenchPRContentCreationPage = normalizedRoute === '/services/pr-content-creation';
+  const isFrenchPRContentCreationPage = normalizedRoute === '/services/creation-contenu-rp';
   const isSocialPRPage = normalizedRoute === '/en/services/social-pr';
-  const isFrenchSocialPRPage = normalizedRoute === '/services/social-pr';
+  const isFrenchSocialPRPage = normalizedRoute === '/services/rp-sociale';
   const isEnglishBlogPage = normalizedRoute === '/en/blog' || normalizedRoute.startsWith('/en/blog/');
   const isFrenchBlogPage = normalizedRoute === '/blog' || normalizedRoute.startsWith('/blog/');
   const isBlogPage = isEnglishBlogPage || isFrenchBlogPage;
   const blogSlug = isEnglishBlogPage
     ? normalizedRoute.slice('/en/blog/'.length)
     : normalizedRoute.startsWith('/blog/') ? normalizedRoute.slice('/blog/'.length) : '';
+  const blogLanguage = isFrenchBlogPage ? 'fr' : 'en';
+  const currentBlogPost = blogSlug
+    ? blogPosts.find((post) => post.language === blogLanguage && post.slug === blogSlug)
+    : null;
+  const translatedBlogPost = currentBlogPost
+    ? blogPosts.find((post) => post.language !== blogLanguage && post.translationKey === currentBlogPost.translationKey)
+    : null;
+  const blogLanguageSwitchHref = currentBlogPost && translatedBlogPost
+    ? `${blogLanguage === 'fr' ? '/en/blog' : '/blog'}/${translatedBlogPost.slug}`
+    : blogLanguage === 'fr' ? '/en/blog' : '/blog';
   const isStandalonePage =
     isContactPage ||
     isFrenchContactPage ||
@@ -1032,9 +1043,9 @@ function App() {
           <h3>Menu</h3>
           <a href={isFrench ? '/' : '/en'}>{isFrench ? 'ACCUEIL' : 'HOMEPAGE'}</a>
           <a href={isFrench ? '/services' : '/en/services'}>SERVICES</a>
-          <a href={isFrench ? '/projects' : '/en/projects'}>{isFrench ? 'ÉTUDES DE CAS' : 'PROJECTS'}</a>
+          <a href={isFrench ? '/etudes-de-cas' : '/en/projects'}>{isFrench ? 'ÉTUDES DE CAS' : 'PROJECTS'}</a>
           <a href={isFrench ? '/blog' : '/en/blog'}>BLOG</a>
-          <a href={isFrench ? '/about' : '/en/about'}>{isFrench ? 'À PROPOS' : 'ABOUT US'}</a>
+          <a href={isFrench ? '/a-propos' : '/en/about'}>{isFrench ? 'À PROPOS' : 'ABOUT US'}</a>
         </div>
 
         <div className="footer-social">
@@ -1073,7 +1084,7 @@ function App() {
       </div>
 
       <div className="footer-legal">
-        <a href={isFrench ? '/privacy' : '/en/privacy'}>{isFrench ? 'POLITIQUE DE CONFIDENTIALITÉ' : 'PRIVACY POLICY'}</a>
+        <a href={isFrench ? '/politique-de-confidentialite' : '/en/privacy'}>{isFrench ? 'POLITIQUE DE CONFIDENTIALITÉ' : 'PRIVACY POLICY'}</a>
       </div>
     </>;
   };
@@ -1082,7 +1093,7 @@ function App() {
     return (
       <PrivacyPolicyPage
         locale="en"
-        header={renderHeader('en', '/privacy')}
+        header={renderHeader('en', '/politique-de-confidentialite')}
         footer={renderSiteFooter()}
       />
     );
@@ -1122,7 +1133,7 @@ function App() {
     return (
       <InfluencerRelationsPage
         locale="en"
-        header={renderHeader('en', '/services/influencer-relations')}
+        header={renderHeader('en', '/services/relations-influenceurs')}
         footer={renderSiteFooter()}
       />
     );
@@ -1141,7 +1152,7 @@ function App() {
   if (isMediaEventsPage) {
     return (
       <MediaEventsPage
-        header={renderHeader('en', '/services/media-events')}
+        header={renderHeader('en', '/services/evenements-medias')}
         footer={renderSiteFooter()}
       />
     );
@@ -1159,7 +1170,7 @@ function App() {
   if (isMediaMonitoringPage) {
     return (
       <MediaMonitoringPage
-        header={renderHeader('en', '/services/media-monitoring')}
+        header={renderHeader('en', '/services/veille-mediatique')}
         footer={renderSiteFooter()}
       />
     );
@@ -1177,7 +1188,7 @@ function App() {
   if (isAboutUsPage) {
     return (
       <AboutUsPage
-        header={renderHeader('en', '/about')}
+        header={renderHeader('en', '/a-propos')}
         footer={renderSiteFooter()}
       />
     );
@@ -1195,7 +1206,7 @@ function App() {
   if (isProjectsPage) {
     return (
       <ProjectsPage
-        header={renderHeader('en', '/projects')}
+        header={renderHeader('en', '/etudes-de-cas')}
         footer={renderSiteFooter()}
         selectedMediaSlug={selectedMediaSlug}
         mediaProjectMap={mediaProjectMap}
@@ -1228,7 +1239,7 @@ function App() {
   if (isCaseStudyPage) {
     return (
       <CaseStudyPage
-        header={renderHeader('en', '/projects/defacto')}
+        header={renderHeader('en', '/etudes-de-cas/defacto')}
         footer={renderSiteFooter()}
       />
     );
@@ -1237,7 +1248,7 @@ function App() {
   if (isNTTDataCaseStudyPage) {
     return (
       <NTTDataCaseStudyPage
-        header={renderHeader('en', '/projects/ntt-data')}
+        header={renderHeader('en', '/etudes-de-cas/ntt-data')}
         footer={renderSiteFooter()}
       />
     );
@@ -1246,7 +1257,7 @@ function App() {
   if (isModanisaCaseStudyPage) {
     return (
       <ModanisaCaseStudyPage
-        header={renderHeader('en', '/projects/modanisa')}
+        header={renderHeader('en', '/etudes-de-cas/modanisa')}
         footer={renderSiteFooter()}
       />
     );
@@ -1255,7 +1266,7 @@ function App() {
   if (isGarenaCaseStudyPage) {
     return (
       <GarenaCaseStudyPage
-        header={renderHeader('en', '/projects/garena')}
+        header={renderHeader('en', '/etudes-de-cas/garena')}
         footer={renderSiteFooter()}
       />
     );
@@ -1264,7 +1275,7 @@ function App() {
   if (isGWMCaseStudyPage) {
     return (
       <GWMCaseStudyPage
-        header={renderHeader('en', '/projects/gwm')}
+        header={renderHeader('en', '/etudes-de-cas/gwm')}
         footer={renderSiteFooter()}
       />
     );
@@ -1273,7 +1284,7 @@ function App() {
   if (isELMCaseStudyPage) {
     return (
       <ELMCaseStudyPage
-        header={renderHeader('en', '/projects/elm')}
+        header={renderHeader('en', '/etudes-de-cas/elm')}
         footer={renderSiteFooter()}
       />
     );
@@ -1282,34 +1293,34 @@ function App() {
   if (isMifaCaseStudyPage) {
     return (
       <MifaCaseStudyPage
-        header={renderHeader('en', '/projects/mifa')}
+        header={renderHeader('en', '/etudes-de-cas/mifa')}
         footer={renderSiteFooter()}
       />
     );
   }
 
   if (isAgriEdgeCaseStudyPage) {
-    return <AgriEdgeCaseStudyPage header={renderHeader('en', '/projects/agriedge')} footer={renderSiteFooter()} />;
+    return <AgriEdgeCaseStudyPage header={renderHeader('en', '/etudes-de-cas/agriedge')} footer={renderSiteFooter()} />;
   }
 
   if (isDiliTrustCaseStudyPage) {
-    return <DiliTrustCaseStudyPage header={renderHeader('en', '/projects/dilitrust')} footer={renderSiteFooter()} />;
+    return <DiliTrustCaseStudyPage header={renderHeader('en', '/etudes-de-cas/dilitrust')} footer={renderSiteFooter()} />;
   }
 
   if (isEQDOMCaseStudyPage) {
-    return <EQDOMCaseStudyPage header={renderHeader('en', '/projects/eqdom')} footer={renderSiteFooter()} />;
+    return <EQDOMCaseStudyPage header={renderHeader('en', '/etudes-de-cas/eqdom')} footer={renderSiteFooter()} />;
   }
 
   if (isEverisCaseStudyPage) {
-    return <EverisCaseStudyPage header={renderHeader('en', '/projects/everis')} footer={renderSiteFooter()} />;
+    return <EverisCaseStudyPage header={renderHeader('en', '/etudes-de-cas/everis')} footer={renderSiteFooter()} />;
   }
 
   if (isSamsungCaseStudyPage) {
-    return <SamsungCaseStudyPage header={renderHeader('en', '/projects/samsung')} footer={renderSiteFooter()} />;
+    return <SamsungCaseStudyPage header={renderHeader('en', '/etudes-de-cas/samsung')} footer={renderSiteFooter()} />;
   }
 
   if (isInDriveCaseStudyPage) {
-    return <InDriveCaseStudyPage header={renderHeader('en', '/projects/indrive')} footer={renderSiteFooter()} />;
+    return <InDriveCaseStudyPage header={renderHeader('en', '/etudes-de-cas/indrive')} footer={renderSiteFooter()} />;
   }
 
   if (isServicesOverviewPage) {
@@ -1335,7 +1346,7 @@ function App() {
   if (isMediaRelationsPage) {
     return (
       <MediaRelationsPage
-        header={renderHeader('en', '/services/media-relations')}
+        header={renderHeader('en', '/services/relations-medias')}
         footer={renderSiteFooter()}
       />
     );
@@ -1353,7 +1364,7 @@ function App() {
   if (isPRContentCreationPage) {
     return (
       <PRContentCreationPage
-        header={renderHeader('en', '/services/pr-content-creation')}
+        header={renderHeader('en', '/services/creation-contenu-rp')}
         footer={renderSiteFooter()}
       />
     );
@@ -1371,7 +1382,7 @@ function App() {
   if (isSocialPRPage) {
     return (
       <SocialPRPage
-        header={renderHeader('en', '/services/social-pr')}
+        header={renderHeader('en', '/services/rp-sociale')}
         footer={renderSiteFooter()}
       />
     );
@@ -1387,10 +1398,9 @@ function App() {
   }
 
   if (isBlogPage) {
-    const blogLanguage = isFrenchBlogPage ? 'fr' : 'en';
     return (
       <BlogPage
-        header={renderHeader(blogLanguage, blogLanguage === 'fr' ? '/en/blog' : '/blog')}
+        header={renderHeader(blogLanguage, blogLanguageSwitchHref)}
         footer={renderSiteFooter(blogLanguage)}
         slug={blogSlug}
         language={blogLanguage}
@@ -1815,7 +1825,7 @@ function App() {
 
           <a
             className="primary-pink-button primary-pink-button--projects"
-            href={displayedHomeContent.projects_button_link || '/en/projects'}
+            href={displayedHomeContent.projects_button_link || (isFrenchHomePage ? '/etudes-de-cas' : '/en/projects')}
           >
             {displayedHomeContent.projects_button_label}
           </a>
@@ -1834,7 +1844,7 @@ function App() {
               {mediaItems.map((item) => (
                 <a
                   className="coverage-logo-grid__item"
-                  href={`/en/projects?media=${encodeURIComponent(item.slug)}`}
+                  href={`${isFrenchHomePage ? '/etudes-de-cas' : '/en/projects'}?media=${encodeURIComponent(item.slug)}`}
                   key={item.slug}
                   aria-label={`${isFrenchHomePage ? 'Voir les projets couverts par' : 'View projects covered by'} ${item.label}`}
                   title={item.label}

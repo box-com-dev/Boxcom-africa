@@ -327,7 +327,7 @@ function ProjectsPage({ header, footer, selectedMediaSlug = '', mediaProjectMap 
     setIndustry('');
     setService('');
     setUseCase('');
-    if (selectedMedia && typeof window !== 'undefined') window.location.assign(isFrench ? '/projects' : '/en/projects');
+    if (selectedMedia && typeof window !== 'undefined') window.location.assign(isFrench ? '/etudes-de-cas' : '/en/projects');
   };
 
   return (
@@ -406,7 +406,7 @@ function ProjectsPage({ header, footer, selectedMediaSlug = '', mediaProjectMap 
                     </div>
                   ))}
                 </div>
-                <a href={isFrench ? project.href.replace('/en/projects/', '/projects/') : project.href}>
+                <a href={isFrench ? project.href.replace('/en/projects/', '/etudes-de-cas/') : project.href}>
                   {isFrench ? 'Lire l’étude de cas' : 'Read Case Study'}
                 </a>
                 {selectedMedia && (

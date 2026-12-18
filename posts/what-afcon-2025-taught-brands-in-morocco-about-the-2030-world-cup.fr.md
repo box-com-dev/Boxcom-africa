@@ -11,7 +11,7 @@ bodyIntro: "Pendant un mois, le Maroc a reçu le continent et toutes les marques
 featured: false
 language: "fr"
 translationKey: "what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup"
-slug: "what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup"
+slug: "ce-que-la-can-2025-a-appris-aux-marques-au-maroc-avant-le-mondial-2030"
 ---
 
 :::section layout="text"
@@ -101,5 +101,5 @@ La répétition générale est terminée. La question qui mérite d’être pos�
 
 [Vous vous demandez quelle place votre marque occupera dans les cinq prochaines années du sport marocain ? Cette conversation vaut mieux maintenant qu’en 2029.](/contact?from=blog-can)
 
-Cet article fait partie d’une série de quatre sur la façon dont la communication fonctionne sur les marchés africains. Les autres traitent de [ce qui pousse un journaliste à décrocher](/blog/what-makes-a-journalist-take-your-call), et de [ce qui se perd entre traduire une campagne et la localiser](/blog/what-gets-lost-between-translation-and-localization).
+Cet article fait partie d’une série de quatre sur la façon dont la communication fonctionne sur les marchés africains. Les autres traitent de [ce qui pousse un journaliste à décrocher](/blog/ce-qui-pousse-un-journaliste-a-decrocher), et de [ce qui se perd entre traduire une campagne et la localiser](/blog/traduire-ou-localiser-ce-qui-se-perd-entre-les-deux).
 :::

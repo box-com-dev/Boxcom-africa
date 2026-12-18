@@ -24,11 +24,11 @@ const legacyProjectSlugs = [
 const pageExpectations = {
   '/': { lang: 'fr', h1: 'Agence RP au Maroc tournée vers l’Afrique' },
   '/en': { lang: 'en', h1: 'PR Agency in Morocco for Africa' },
-  '/about': { lang: 'fr', h1: 'À propos de BOXCOM Africa' },
+  '/a-propos': { lang: 'fr', h1: 'À propos de BOXCOM Africa' },
   '/en/about': { lang: 'en', h1: 'Who We Are' },
   '/services': { lang: 'fr', h1: "Services RP au Maroc, tournés vers l'Afrique" },
   '/en/services': { lang: 'en', h1: 'PR Services in Morocco for Africa' },
-  '/services/media-relations': { lang: 'fr', h1: 'Relations médias' },
+  '/services/relations-medias': { lang: 'fr', h1: 'Relations médias' },
   '/en/services/media-relations': { lang: 'en', h1: 'Media Relations' },
   '/services/communication-de-crise': { lang: 'fr', h1: 'Communication de crise' },
   '/en/services/crisis-communication': { lang: 'en', h1: 'Crisis Communication' },
@@ -37,7 +37,7 @@ const pageExpectations = {
   '/en/blog': { lang: 'en', h1: 'Our Blog' },
   '/en/blog/what-makes-a-journalist-take-your-call': { lang: 'en', h1: 'What Makes a Journalist Take Your Call?' },
   '/blog': { lang: 'fr', h1: 'Notre Blog' },
-  '/blog/what-makes-a-journalist-take-your-call': { lang: 'fr', h1: 'Qu’est-ce qui pousse un journaliste à décrocher ?' },
+  '/blog/ce-qui-pousse-un-journaliste-a-decrocher': { lang: 'fr', h1: 'Qu’est-ce qui pousse un journaliste à décrocher ?' },
 };
 
 const server = spawn(process.execPath, [path.join(root, 'server', 'index.js')], {
@@ -142,8 +142,8 @@ const ready = new Promise((resolve, reject) => {
       if (!response.body.includes(productionDomain)) throw new Error(`${pathname} does not contain the production domain`);
     }
 
-    const redirect = await request('/about/?source=test');
-    if (redirect.status !== 308 || redirect.headers.location !== '/about?source=test') throw new Error('Trailing-slash redirects are not canonical');
+    const redirect = await request('/a-propos/?source=test');
+    if (redirect.status !== 308 || redirect.headers.location !== '/a-propos?source=test') throw new Error('Trailing-slash redirects are not canonical');
 
     const frenchRedirect = await request('/fr/about?source=test');
     if (frenchRedirect.status !== 308 || frenchRedirect.headers.location !== '/about?source=test') {
@@ -159,7 +159,7 @@ const ready = new Promise((resolve, reject) => {
       const legacyProject = await request(`/projects/${slug}?source=test`);
       if (
         legacyProject.status !== 301
-        || legacyProject.headers.location !== `/en/projects/${slug}?source=test`
+        || legacyProject.headers.location !== `/etudes-de-cas/${slug}?source=test`
       ) {
         throw new Error(`Legacy project /projects/${slug} does not return the expected 301 redirect`);
       }

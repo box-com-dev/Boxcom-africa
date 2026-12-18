@@ -1,7 +1,51 @@
-import { useEffect, useState } from 'react';
+import { cloneElement, isValidElement, useEffect, useState } from 'react';
 import './InfluencerRelationsPage.css';
 
+const frenchRouteReplacements = [
+  ['/en/projects', '/etudes-de-cas'],
+  ['/projects', '/etudes-de-cas'],
+  ['/en/about', '/a-propos'],
+  ['/about', '/a-propos'],
+  ['/services/media-relations', '/services/relations-medias'],
+  ['/services/media-events', '/services/evenements-medias'],
+  ['/services/media-monitoring', '/services/veille-mediatique'],
+  ['/services/social-pr', '/services/rp-sociale'],
+  ['/services/pr-content-creation', '/services/creation-contenu-rp'],
+  ['/services/influencer-relations', '/services/relations-influenceurs'],
+];
+
+const localizeFrenchHref = (href) => {
+  if (typeof href !== 'string') return href;
+  const replacement = frenchRouteReplacements.find(([source]) => href === source || href.startsWith(`${source}/`) || href.startsWith(`${source}?`));
+  return replacement ? `${replacement[1]}${href.slice(replacement[0].length)}` : href;
+};
+
+const localizeFrenchValue = (value) => {
+  if (isValidElement(value)) {
+    return cloneElement(value, {
+      ...(value.props.href && { href: localizeFrenchHref(value.props.href) }),
+      children: localizeFrenchValue(value.props.children),
+    });
+  }
+  if (Array.isArray(value)) return value.map((entry, index) => {
+    const localizedEntry = localizeFrenchValue(entry);
+    return isValidElement(localizedEntry) && localizedEntry.key === null
+      ? cloneElement(localizedEntry, { key: `localized-${index}` })
+      : localizedEntry;
+  });
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, entry]) => [
+      key,
+      key === 'href' || key === 'buttonHref' || key === 'processCtaHref'
+        ? localizeFrenchHref(entry)
+        : localizeFrenchValue(entry),
+    ]));
+  }
+  return value;
+};
+
 function ServiceDetailPage({ config, header, footer }) {
+  if (config.locale === 'fr') config = localizeFrenchValue(config);
   const [openFaq, setOpenFaq] = useState(0);
   const locale = config.locale || 'en';
   const attributionSource = config.form?.source
