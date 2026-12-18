@@ -186,9 +186,9 @@ function resolvePublicAsset(path) {
   return `${process.env.PUBLIC_URL || ''}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
-function postImageStyle(post) {
+function postImageStyle(post, fillContainer = false) {
   return {
-    ...(post.imageFit && { objectFit: post.imageFit }),
+    ...((fillContainer || post.imageFit) && { objectFit: fillContainer ? 'cover' : post.imageFit }),
     ...(post.imagePosition && { objectPosition: post.imagePosition }),
   };
 }
@@ -461,7 +461,7 @@ function BlogIndex({ header, footer, language, posts }) {
                 <a className="blog-button" href={`${blogRoot}/${featured.slug}`}>{copy.readMore}</a>
               </div>
               <a className="blog-featured__image" href={`${blogRoot}/${featured.slug}`} aria-label={`${copy.readMore}: ${featured.title}`}>
-                <img src={featured.image} alt={featured.imageAlt} style={postImageStyle(featured)} />
+                <img src={featured.image} alt={featured.imageAlt} style={postImageStyle(featured, true)} />
               </a>
             </article>
 
@@ -471,7 +471,7 @@ function BlogIndex({ header, footer, language, posts }) {
                 {visiblePosts.map((post) => (
                   <article className="blog-card" key={post.slug}>
                     <a href={`${blogRoot}/${post.slug}`} className="blog-card__image">
-                      <img src={post.image} alt={post.imageAlt} style={postImageStyle(post)} loading="lazy" />
+                      <img src={post.image} alt={post.imageAlt} style={postImageStyle(post, true)} loading="lazy" />
                     </a>
                     <h3><a href={`${blogRoot}/${post.slug}`}>{post.title}</a></h3>
                     <PostDate>{post.date}</PostDate>
@@ -660,7 +660,7 @@ function BlogArticle({ header, footer, post, language, posts }) {
               {relatedPosts.map((relatedPost) => (
                 <article className="blog-related__card" key={relatedPost.slug}>
                   <a href={`${blogRoot}/${relatedPost.slug}`}>
-                    <img src={relatedPost.image} alt={relatedPost.imageAlt} style={postImageStyle(relatedPost)} loading="lazy" />
+                    <img src={relatedPost.image} alt={relatedPost.imageAlt} style={postImageStyle(relatedPost, true)} loading="lazy" />
                   </a>
                   <div>
                     <h3><a href={`${blogRoot}/${relatedPost.slug}`}>{relatedPost.title}</a></h3>
