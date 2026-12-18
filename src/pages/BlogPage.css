@@ -281,13 +281,21 @@
 
 .blog-post-hero__media {
   margin-top: 18px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #ffffff;
 }
 
 .blog-post-hero__media img {
   display: block;
-  width: 100%;
+  width: calc(100% + 2px);
+  max-width: none;
   height: auto;
-  border-radius: 9px;
+  margin: -1px;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
   background: transparent;
 }
 
