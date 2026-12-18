@@ -213,6 +213,8 @@
   display: flex;
   width: max-content;
   margin: 38px auto 0;
+  border: 0;
+  cursor: pointer;
 }
 
 .blog-contact .contact-section__title {

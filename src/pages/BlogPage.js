@@ -366,6 +366,8 @@ function BlogIndex({ header, footer, language, posts }) {
   const copy = blogCopy[language];
   const blogRoot = language === 'fr' ? '/blog' : '/en/blog';
   const featured = posts[0];
+  const [showAllPosts, setShowAllPosts] = useState(false);
+  const visiblePosts = showAllPosts ? posts : posts.slice(0, 4);
 
   if (!featured) {
     return (
@@ -402,8 +404,8 @@ function BlogIndex({ header, footer, language, posts }) {
 
             <section className="blog-latest" aria-labelledby="latest-posts-title">
               <h2 id="latest-posts-title">{copy.latest}</h2>
-              <div className="blog-grid">
-                {posts.map((post) => (
+              <div className="blog-grid" id="blog-post-grid">
+                {visiblePosts.map((post) => (
                   <article className="blog-card" key={post.slug}>
                     <a href={`${blogRoot}/${post.slug}`} className="blog-card__image">
                       <img src={post.image} alt={post.imageAlt} style={postImageStyle(post)} loading="lazy" />
@@ -417,7 +419,16 @@ function BlogIndex({ header, footer, language, posts }) {
               </div>
             </section>
 
-            <a className="blog-button blog-index__more" href={blogRoot}>{copy.seeMore}</a>
+            {!showAllPosts && posts.length > 4 && (
+              <button
+                className="blog-button blog-index__more"
+                type="button"
+                aria-controls="blog-post-grid"
+                onClick={() => setShowAllPosts(true)}
+              >
+                {copy.seeMore}
+              </button>
+            )}
           </div>
         </div>
       </section>
