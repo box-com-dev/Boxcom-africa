@@ -123,6 +123,13 @@ function resolvePublicAsset(path) {
   return `${process.env.PUBLIC_URL || ''}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
+function postImageStyle(post) {
+  return {
+    ...(post.imageFit && { objectFit: post.imageFit }),
+    ...(post.imagePosition && { objectPosition: post.imagePosition }),
+  };
+}
+
 function parseSectionAttributes(attributes) {
   const values = {};
   const expression = /([\w-]+)="([^"]*)"/g;
@@ -389,7 +396,7 @@ function BlogIndex({ header, footer, language, posts }) {
                 <a className="blog-button" href={`${blogRoot}/${featured.slug}`}>{copy.readMore}</a>
               </div>
               <a className="blog-featured__image" href={`${blogRoot}/${featured.slug}`} aria-label={`${copy.readMore}: ${featured.title}`}>
-                <img src={featured.image} alt={featured.imageAlt} />
+                <img src={featured.image} alt={featured.imageAlt} style={postImageStyle(featured)} />
               </a>
             </article>
 
@@ -399,7 +406,7 @@ function BlogIndex({ header, footer, language, posts }) {
                 {posts.map((post) => (
                   <article className="blog-card" key={post.slug}>
                     <a href={`${blogRoot}/${post.slug}`} className="blog-card__image">
-                      <img src={post.image} alt={post.imageAlt} style={post.imagePosition ? { objectPosition: post.imagePosition } : undefined} loading="lazy" />
+                      <img src={post.image} alt={post.imageAlt} style={postImageStyle(post)} loading="lazy" />
                     </a>
                     <h3><a href={`${blogRoot}/${post.slug}`}>{post.title}</a></h3>
                     <PostDate>{post.date}</PostDate>
@@ -535,7 +542,7 @@ function BlogArticle({ header, footer, post, language, posts }) {
             </div>
           </div>
           <div className="blog-post-hero__media">
-            <img src={post.image} alt={post.imageAlt} style={post.imagePosition ? { objectPosition: post.imagePosition } : undefined} />
+            <img src={post.image} alt={post.imageAlt} style={postImageStyle(post)} />
           </div>
         </div>
       </header>
@@ -579,7 +586,7 @@ function BlogArticle({ header, footer, post, language, posts }) {
               {relatedPosts.map((relatedPost) => (
                 <article className="blog-related__card" key={relatedPost.slug}>
                   <a href={`${blogRoot}/${relatedPost.slug}`}>
-                    <img src={relatedPost.image} alt={relatedPost.imageAlt} style={relatedPost.imagePosition ? { objectPosition: relatedPost.imagePosition } : undefined} loading="lazy" />
+                    <img src={relatedPost.image} alt={relatedPost.imageAlt} style={postImageStyle(relatedPost)} loading="lazy" />
                   </a>
                   <div>
                     <h3><a href={`${blogRoot}/${relatedPost.slug}`}>{relatedPost.title}</a></h3>

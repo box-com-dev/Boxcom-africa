@@ -58,6 +58,7 @@ const parsePost = (filename) => {
     excerpt: metadata.excerpt,
     image: metadata.image,
     imageAlt: metadata.imageAlt || metadata.title,
+    ...(metadata.imageFit && { imageFit: metadata.imageFit }),
     ...(metadata.imagePosition && { imagePosition: metadata.imagePosition }),
     author: metadata.author || 'BOXCOM Africa Team',
     byline: metadata.byline || '',
