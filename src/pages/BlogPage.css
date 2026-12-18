@@ -111,12 +111,14 @@
 .blog-card__image {
   display: block;
   overflow: hidden;
+  border: 0;
   border-radius: 12px;
+  background: #ffffff;
+  box-shadow: none;
 }
 
 .blog-featured__image {
   aspect-ratio: 16 / 9;
-  background: #071725;
 }
 
 .blog-featured__image img,
@@ -174,7 +176,7 @@
 
 .blog-card__image {
   aspect-ratio: 16 / 9;
-  background: #d4d5d8;
+  background: #ffffff;
 }
 
 .blog-card h3 {
@@ -602,7 +604,9 @@
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #d4d5d8;
+  border: 0;
+  background: #ffffff;
+  box-shadow: none;
 }
 
 .blog-related__card img {
