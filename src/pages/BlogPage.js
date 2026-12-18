@@ -118,6 +118,69 @@ const supportedLayouts = new Set([
   'full-image',
 ]);
 
+const relatedPostKeys = {
+  'boxcom-africa-joins-convoy': [
+    'tech-brands-in-north-africa-the-battle-is-won-before-the-sale',
+    'brands-believe-in-africa-most-still-communicate-there-like-tourists',
+    'what-gets-lost-between-translation-and-localization',
+  ],
+  'tech-brands-in-north-africa-the-battle-is-won-before-the-sale': [
+    'boxcom-africa-joins-convoy',
+    'brands-believe-in-africa-most-still-communicate-there-like-tourists',
+    'what-gets-lost-between-translation-and-localization',
+  ],
+  'brands-believe-in-africa-most-still-communicate-there-like-tourists': [
+    'what-gets-lost-between-translation-and-localization',
+    'tech-brands-in-north-africa-the-battle-is-won-before-the-sale',
+    'what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup',
+  ],
+  'what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup': [
+    'brands-believe-in-africa-most-still-communicate-there-like-tourists',
+    'what-gets-lost-between-translation-and-localization',
+    'tech-brands-in-north-africa-the-battle-is-won-before-the-sale',
+  ],
+  'what-makes-a-journalist-take-your-call': [
+    'how-to-build-a-media-story-journalists-can-use',
+    'why-media-monitoring-needs-context',
+    'what-gets-lost-between-translation-and-localization',
+    'tech-brands-in-north-africa-the-battle-is-won-before-the-sale',
+    'brands-believe-in-africa-most-still-communicate-there-like-tourists',
+  ],
+  'what-gets-lost-between-translation-and-localization': [
+    'brands-believe-in-africa-most-still-communicate-there-like-tourists',
+    'tech-brands-in-north-africa-the-battle-is-won-before-the-sale',
+    'what-afcon-2025-taught-brands-in-morocco-about-the-2030-world-cup',
+  ],
+  'how-to-build-a-media-story-journalists-can-use': [
+    'what-makes-a-journalist-take-your-call',
+    'why-media-monitoring-needs-context',
+    'tech-brands-in-north-africa-the-battle-is-won-before-the-sale',
+  ],
+  'why-media-monitoring-needs-context': [
+    'what-makes-a-journalist-take-your-call',
+    'how-to-build-a-media-story-journalists-can-use',
+    'tech-brands-in-north-africa-the-battle-is-won-before-the-sale',
+  ],
+};
+
+function selectRelatedPosts(post, posts) {
+  const preferredKeys = relatedPostKeys[post.translationKey] || [];
+  const selected = preferredKeys
+    .map((key) => posts.find((candidate) => candidate.translationKey === key))
+    .filter(Boolean);
+
+  posts.forEach((candidate) => {
+    if (
+      candidate.slug !== post.slug &&
+      !selected.some((selectedPost) => selectedPost.slug === candidate.slug)
+    ) {
+      selected.push(candidate);
+    }
+  });
+
+  return selected.slice(0, 3);
+}
+
 function resolvePublicAsset(path) {
   if (!path || /^(https?:|data:)/.test(path)) return path;
   return `${process.env.PUBLIC_URL || ''}${path.startsWith('/') ? path : `/${path}`}`;
@@ -535,7 +598,7 @@ function BlogArticle({ header, footer, post, language, posts }) {
     title: match[1].replace(/\*\*/g, '').replace(/\*/g, ''),
     id: headingId(match[1]),
   }));
-  const relatedPosts = posts.filter((item) => item.slug !== post.slug).slice(0, 3);
+  const relatedPosts = selectRelatedPosts(post, posts);
 
   return (
     <main className="app blog-page">
