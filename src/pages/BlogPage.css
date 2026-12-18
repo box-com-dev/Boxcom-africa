@@ -286,10 +286,9 @@
 .blog-post-hero__media img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: auto;
   border-radius: 9px;
-  object-fit: cover;
-  background: #071725;
+  background: transparent;
 }
 
 .blog-article-shell {
