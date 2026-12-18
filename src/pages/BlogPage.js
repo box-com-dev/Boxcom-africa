@@ -527,7 +527,6 @@ function BlogArticle({ header, footer, post, language, posts }) {
           <div className="blog-post-hero__copy">
             {post.category !== '' && <p className="blog-post-hero__category">{post.category || copy.insights}</p>}
             <h1>{post.title}</h1>
-            <p className="blog-post-hero__excerpt">{post.excerpt}</p>
             <div className="blog-post-hero__meta">
               <p>{post.byline
                 ? <em>{post.byline}</em>
