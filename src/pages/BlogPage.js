@@ -367,7 +367,7 @@ function BlogIndex({ header, footer, language, posts }) {
   const blogRoot = language === 'fr' ? '/blog' : '/en/blog';
   const featured = posts[0];
   const [showAllPosts, setShowAllPosts] = useState(false);
-  const visiblePosts = showAllPosts ? posts : posts.slice(0, 4);
+  const visiblePosts = showAllPosts ? posts : posts.slice(0, 6);
 
   if (!featured) {
     return (
@@ -419,7 +419,7 @@ function BlogIndex({ header, footer, language, posts }) {
               </div>
             </section>
 
-            {!showAllPosts && posts.length > 4 && (
+            {!showAllPosts && posts.length > 6 && (
               <button
                 className="blog-button blog-index__more"
                 type="button"
