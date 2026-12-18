@@ -91,7 +91,19 @@ function MarkdownBlocks({ source }) {
       paragraph.push(lines[index].trim());
       index += 1;
     }
-    blocks.push(<p key={blocks.length}>{renderInline(paragraph.join(' '))}</p>);
+    const paragraphText = paragraph.join(' ');
+    const callToAction = paragraphText.match(/^\[([^\]]+→)\]\(([^)]+)\)$/);
+
+    if (callToAction) {
+      blocks.push(
+        <p className="blog-article-cta" key={blocks.length}>
+          <a className="blog-button" href={callToAction[2]}>{callToAction[1]}</a>
+        </p>
+      );
+      continue;
+    }
+
+    blocks.push(<p key={blocks.length}>{renderInline(paragraphText)}</p>);
   }
 
   return blocks;
@@ -387,7 +399,7 @@ function BlogIndex({ header, footer, language, posts }) {
                 {posts.map((post) => (
                   <article className="blog-card" key={post.slug}>
                     <a href={`${blogRoot}/${post.slug}`} className="blog-card__image">
-                      <img src={post.image} alt={post.imageAlt} loading="lazy" />
+                      <img src={post.image} alt={post.imageAlt} style={post.imagePosition ? { objectPosition: post.imagePosition } : undefined} loading="lazy" />
                     </a>
                     <h3><a href={`${blogRoot}/${post.slug}`}>{post.title}</a></h3>
                     <PostDate>{post.date}</PostDate>
@@ -513,7 +525,7 @@ function BlogArticle({ header, footer, post, language, posts }) {
       <header className="blog-post-hero">
         <div className="blog-post-hero__inner">
           <div className="blog-post-hero__copy">
-            <p className="blog-post-hero__category">{post.category || copy.insights}</p>
+            {post.category !== '' && <p className="blog-post-hero__category">{post.category || copy.insights}</p>}
             <h1>{post.title}</h1>
             <p className="blog-post-hero__excerpt">{post.excerpt}</p>
             <div className="blog-post-hero__meta">
@@ -524,14 +536,14 @@ function BlogArticle({ header, footer, post, language, posts }) {
             </div>
           </div>
           <div className="blog-post-hero__media">
-            <img src={post.image} alt={post.imageAlt} />
+            <img src={post.image} alt={post.imageAlt} style={post.imagePosition ? { objectPosition: post.imagePosition } : undefined} />
           </div>
         </div>
       </header>
 
       <section className="blog-article-shell">
         <article className="blog-article">
-          {post.bodyIntro && <p className="blog-article__lead">{post.bodyIntro}</p>}
+          {post.bodyIntro && <p className="blog-article__lead">{renderInline(post.bodyIntro)}</p>}
           {tableOfContents.length > 0 && (
             <nav className="blog-article__toc" aria-label={copy.contents}>
               <p className="blog-article__toc-title">{copy.contents}</p>
@@ -568,7 +580,7 @@ function BlogArticle({ header, footer, post, language, posts }) {
               {relatedPosts.map((relatedPost) => (
                 <article className="blog-related__card" key={relatedPost.slug}>
                   <a href={`${blogRoot}/${relatedPost.slug}`}>
-                    <img src={relatedPost.image} alt={relatedPost.imageAlt} loading="lazy" />
+                    <img src={relatedPost.image} alt={relatedPost.imageAlt} style={relatedPost.imagePosition ? { objectPosition: relatedPost.imagePosition } : undefined} loading="lazy" />
                   </a>
                   <div>
                     <h3><a href={`${blogRoot}/${relatedPost.slug}`}>{relatedPost.title}</a></h3>

@@ -529,6 +529,20 @@
   text-decoration: none;
 }
 
+.blog-markdown-section__text .blog-article-cta {
+  margin-top: 28px;
+}
+
+.blog-markdown-section__text .blog-article-cta .blog-button {
+  margin-top: 0;
+  color: #ffffff;
+}
+
+.blog-markdown-section__text .blog-article-cta .blog-button:hover,
+.blog-markdown-section__text .blog-article-cta .blog-button:focus-visible {
+  color: #ffffff;
+}
+
 .blog-article__content ul {
   margin: 22px 0 0;
   padding-left: 28px;

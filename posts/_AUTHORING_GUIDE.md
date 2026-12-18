@@ -12,6 +12,7 @@ displayDate: "28 Jul, 2026"
 excerpt: "Text displayed on the Blog card."
 image: "/assets/path-to-card-image.jpg"
 imageAlt: "Accessible image description"
+imagePosition: "left center"
 author: "BOXCOM Africa Team"
 category: "Media Relations"
 bodyIntro: "Optional opening paragraph displayed above the table of contents."
@@ -21,6 +22,8 @@ translationKey: "shared-slug-for-language-pair"
 slug: "article-url-slug"
 ---
 ```
+
+`imagePosition` is optional: it sets which part of the image stays visible when cards crop it (centered by default).
 
 Use `language: "fr"` for French posts. English articles are published under `/en/blog/<slug>` and French articles under `/blog/<slug>`. Give translated pairs the same `translationKey`, but use a localized `slug` for each language; use a `.fr.md` filename for the French source.
 

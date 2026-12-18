@@ -488,7 +488,7 @@ const rss = [
       `    <guid isPermaLink="true">${url}</guid>`,
       `    <pubDate>${new Date(`${post.sortDate}T12:00:00Z`).toUTCString()}</pubDate>`,
       `    <description>${escapeXml(post.excerpt)}</description>`,
-      `    <category>${escapeXml(post.category)}</category>`,
+      ...(post.category ? [`    <category>${escapeXml(post.category)}</category>`] : []),
       '  </item>',
     ];
   }),
